@@ -1,10 +1,9 @@
 import type { AuctionSnapshot } from '@shared/types';
 
-import StatusBadge from '@/features/auctions/StatusBadge';
+import { StatusBadge } from '@/components';
 import useCountdown from '@/features/auctions/useCountdown';
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
-import { formatCountdown } from '@/lib/time';
+import { formatCountdown, formatPrice } from '@/lib';
 
 interface Props {
   auction: AuctionSnapshot;

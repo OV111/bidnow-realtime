@@ -4,7 +4,7 @@ import BidsFeed from '@/features/auctions/live/BidsFeed';
 import LiveFrame from '@/features/auctions/live/LiveFrame';
 import Timer from '@/features/auctions/live/Timer';
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
+import { formatPrice } from '@/lib';
 
 interface Props {
   auction: AuctionSnapshot;

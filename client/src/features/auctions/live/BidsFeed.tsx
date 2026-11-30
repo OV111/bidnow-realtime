@@ -1,8 +1,7 @@
 import type { BidDto } from '@shared/types';
 
-import useNow from '@/hooks/useNow';
-import { formatPrice } from '@/lib/price';
-import { formatTimeAgo } from '@/lib/time';
+import { useNow } from '@/hooks';
+import { formatPrice, formatTimeAgo } from '@/lib';
 
 interface Props {
   bids: BidDto[];

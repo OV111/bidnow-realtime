@@ -1,8 +1,6 @@
 import type { AuctionStatus } from '@shared/types';
 
-import EmptyState from '@/components/EmptyState';
-import ErrorState from '@/components/ErrorState';
-import Spinner from '@/components/Spinner';
+import { EmptyState, ErrorState, Spinner } from '@/components';
 import AuctionCard from '@/features/auctions/list/AuctionCard';
 import useAuctionList from '@/features/auctions/list/useAuctionList';
 import { t } from '@/i18n';

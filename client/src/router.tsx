@@ -1,11 +1,7 @@
 import { createBrowserRouter, redirect } from 'react-router-dom';
 
-import AppLayout from '@/components/AppLayout';
-import NotFound from '@/components/NotFound';
-import CreateAuctionPage from '@/features/auctions/create/CreateAuctionPage';
-import AuctionsListPage from '@/features/auctions/list/AuctionsListPage';
-import LivePage from '@/features/auctions/live/LivePage';
-import AuctionPage from '@/features/auctions/room/AuctionPage';
+import { AppLayout, NotFound } from '@/components';
+import { AuctionPage, AuctionsListPage, CreateAuctionPage, LivePage } from '@/features';
 
 export const router = createBrowserRouter([
   { path: '/auctions/:id/live', element: <LivePage /> },

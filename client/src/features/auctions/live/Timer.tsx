@@ -1,6 +1,6 @@
 import useCountdown from '@/features/auctions/useCountdown';
 import { t } from '@/i18n';
-import { formatCountdown } from '@/lib/time';
+import { formatCountdown } from '@/lib';
 
 interface Props {
   endsAt: string;

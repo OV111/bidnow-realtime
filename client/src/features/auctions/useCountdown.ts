@@ -1,4 +1,4 @@
-import useNow from '@/hooks/useNow';
+import { useNow } from '@/hooks';
 
 function useCountdown(target: string, clockOffsetMs = 0) {
   const now = useNow(250);

@@ -1,25 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
-import type { BidError, BuyNowError } from '@shared/events';
-import type { AuctionSnapshot, BidDto, Result, WinnerDto } from '@shared/types';
+import type { AuctionSnapshot } from '@shared/types';
 
-import { SOCKET_URL } from '@/lib/config';
-import { createSocket, type LiveSocket } from '@/lib/socket';
-import { clearToken } from '@/lib/token';
-
-export type BidFailure = BidError | 'timeout' | 'offline';
-export type BuyNowFailure = BuyNowError | 'timeout' | 'offline';
-export type BidOutcome = Result<BidDto, BidFailure>;
-export type BuyNowOutcome = Result<WinnerDto, BuyNowFailure>;
-
-interface LiveState {
-  phase: 'loading' | 'not_found' | 'error' | 'ready';
-  auction: AuctionSnapshot | null;
-  clockOffsetMs: number;
-  connected: boolean;
-  extendedAt: number | null;
-  sessionExpired: boolean;
-}
+import type { BidOutcome, BuyNowOutcome, LiveState } from '@/features/auctions/types';
+import { SOCKET_URL, clearToken, createSocket, type LiveSocket } from '@/lib';
 
 const initialState: LiveState = {
   phase: 'loading',
@@ -34,7 +18,7 @@ async function connectSocket(token: string | null) {
   if (SOCKET_URL) return createSocket(SOCKET_URL, token);
   if (!import.meta.env.DEV) throw new Error('VITE_SOCKET_URL is required in production');
 
-  const { createMockSocket } = await import('@/mock/mockSocket');
+  const { createMockSocket } = await import('@/mock');
   return createMockSocket(token);
 }
 
@@ -86,6 +70,7 @@ function useLiveAuction(auctionId: string, token: string | null = null) {
       });
 
       socket.on('auth:expired', () => {
+        clearToken();
         setState((current) => ({ ...current, sessionExpired: true }));
       });
 

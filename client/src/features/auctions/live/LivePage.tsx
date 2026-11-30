@@ -8,6 +8,7 @@ import SoldScreen from '@/features/auctions/live/SoldScreen';
 import StartingSoon from '@/features/auctions/live/StartingSoon';
 import useLiveAuction from '@/features/auctions/useLiveAuction';
 import { t } from '@/i18n';
+import { getToken } from '@/lib';
 
 function LiveMessage({ text }: { text: string }) {
   return (
@@ -31,7 +32,7 @@ function LiveView({ auction, clockOffsetMs, extendedAt }: LiveViewProps) {
 
 function LivePage() {
   const { id = '' } = useParams();
-  const { phase, auction, clockOffsetMs, connected, extendedAt } = useLiveAuction(id);
+  const { phase, auction, clockOffsetMs, connected, extendedAt } = useLiveAuction(id, getToken());
 
   if (phase === 'loading') return <LiveMessage text={t('state.loading')} />;
   if (phase === 'error' && !auction) return <LiveMessage text={t('state.error.title')} />;

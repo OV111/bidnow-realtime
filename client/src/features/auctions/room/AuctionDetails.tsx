@@ -1,7 +1,7 @@
 import type { AuctionSnapshot } from '@shared/types';
 
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
+import { formatPrice } from '@/lib';
 
 function AuctionDetails({ auction }: { auction: AuctionSnapshot }) {
   return (

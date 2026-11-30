@@ -1,15 +1,13 @@
 import { useParams, useSearchParams } from 'react-router-dom';
 
-import ErrorState from '@/components/ErrorState';
-import NotFound from '@/components/NotFound';
-import Spinner from '@/components/Spinner';
+import { ErrorState, NotFound, Spinner } from '@/components';
 import AuctionDetails from '@/features/auctions/room/AuctionDetails';
 import BidHistory from '@/features/auctions/room/BidHistory';
 import BidPanel from '@/features/auctions/room/BidPanel';
 import PriceBoard from '@/features/auctions/room/PriceBoard';
 import useLiveAuction from '@/features/auctions/useLiveAuction';
 import { t } from '@/i18n';
-import { getToken, getUserIdFromToken } from '@/lib/token';
+import { getToken, getUserIdFromToken } from '@/lib';
 
 function AuctionPage() {
   const { id = '' } = useParams();

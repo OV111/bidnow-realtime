@@ -1,8 +1,7 @@
 import type { AuctionEndedEvent, BidError, BidPlacedEvent, BuyNowError } from '@shared/events';
 import type { AuctionSnapshot, BidDto, Result, WinnerDto } from '@shared/types';
 
-import type { LiveSocket } from '@/lib/socket';
-import { getUserIdFromToken } from '@/lib/token';
+import { getUserIdFromToken, type LiveSocket } from '@/lib';
 import { getAuction } from '@/mock/auctions';
 
 type Handler = (...args: unknown[]) => void;

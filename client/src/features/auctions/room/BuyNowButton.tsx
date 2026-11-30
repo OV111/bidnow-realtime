@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { BuyNowOutcome } from '@/features/auctions/useLiveAuction';
+import type { BuyNowOutcome } from '@/features/auctions/types';
 import { t } from '@/i18n';
 
 interface Props {

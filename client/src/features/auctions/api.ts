@@ -1,7 +1,7 @@
 import type { CreateAuctionBody } from '@shared/createAuction';
 import type { AuctionStatus, AuctionSummary, Result } from '@shared/types';
 
-import { API_URL } from '@/lib/config';
+import { API_URL } from '@/lib';
 
 export type CreateAuctionError = 'no_server' | 'unauthorized' | 'invalid' | 'rate_limited' | 'network' | 'server';
 
@@ -35,7 +35,7 @@ export async function listAuctions(status?: AuctionStatus): Promise<Result<Aucti
   if (!API_URL) {
     if (!import.meta.env.DEV) return { ok: false, error: 'server' };
 
-    const { summaries } = await import('@/mock/auctions');
+    const { summaries } = await import('@/mock');
     return { ok: true, data: summaries.filter((auction) => !status || auction.status === status) };
   }
 

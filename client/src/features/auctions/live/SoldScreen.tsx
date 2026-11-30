@@ -2,7 +2,7 @@ import type { AuctionSnapshot } from '@shared/types';
 
 import LiveFrame from '@/features/auctions/live/LiveFrame';
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
+import { formatPrice } from '@/lib';
 
 function SoldScreen({ auction }: { auction: AuctionSnapshot }) {
   const { winner } = auction;

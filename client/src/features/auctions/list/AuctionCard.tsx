@@ -2,11 +2,10 @@ import { Link } from 'react-router-dom';
 
 import type { AuctionSummary } from '@shared/types';
 
-import StatusBadge from '@/features/auctions/StatusBadge';
-import useNow from '@/hooks/useNow';
+import { StatusBadge } from '@/components';
+import { useNow } from '@/hooks';
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
-import { formatCountdown } from '@/lib/time';
+import { formatCountdown, formatPrice } from '@/lib';
 
 function AuctionCard({ auction }: { auction: AuctionSummary }) {
   const now = useNow();

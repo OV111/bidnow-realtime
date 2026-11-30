@@ -1,6 +1,6 @@
 import { createAuctionBody, MAX_PRICE_CENTS, type CreateAuctionBody, type CreateAuctionErrorCode } from '@shared/createAuction';
 
-import { parsePrice } from '@/lib/price';
+import { parsePrice } from '@/lib';
 
 export type FormErrors = Record<string, CreateAuctionErrorCode>;
 

@@ -3,8 +3,7 @@ import type { AuctionSnapshot } from '@shared/types';
 import LiveFrame from '@/features/auctions/live/LiveFrame';
 import useCountdown from '@/features/auctions/useCountdown';
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
-import { formatCountdown } from '@/lib/time';
+import { formatCountdown, formatPrice } from '@/lib';
 
 function StartingSoon({ auction, clockOffsetMs }: { auction: AuctionSnapshot; clockOffsetMs: number }) {
   const remaining = useCountdown(auction.startsAt ?? auction.endsAt, clockOffsetMs);

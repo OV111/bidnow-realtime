@@ -6,7 +6,7 @@ import type { CreateAuctionBody } from '@shared/createAuction';
 import { createAuction, type CreateAuctionError } from '@/features/auctions/api';
 import CreateAuctionForm from '@/features/auctions/create/CreateAuctionForm';
 import { t } from '@/i18n';
-import { getToken, getUserIdFromToken } from '@/lib/token';
+import { getToken, getUserIdFromToken } from '@/lib';
 
 function CreateAuctionPage() {
   const navigate = useNavigate();

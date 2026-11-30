@@ -2,9 +2,9 @@ import type { AuctionSnapshot } from '@shared/types';
 
 import BidForm from '@/features/auctions/room/BidForm';
 import BuyNowButton from '@/features/auctions/room/BuyNowButton';
-import type { BidOutcome, BuyNowOutcome } from '@/features/auctions/useLiveAuction';
+import type { BidOutcome, BuyNowOutcome } from '@/features/auctions/types';
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
+import { formatPrice } from '@/lib';
 
 interface Props {
   auction: AuctionSnapshot;

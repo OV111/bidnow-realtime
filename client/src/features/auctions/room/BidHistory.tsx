@@ -1,8 +1,7 @@
 import type { BidDto } from '@shared/types';
 
 import { t } from '@/i18n';
-import { formatPrice } from '@/lib/price';
-import { formatClockTime } from '@/lib/time';
+import { formatClockTime, formatPrice } from '@/lib';
 
 interface Props {
   bids: BidDto[];

@@ -2,9 +2,9 @@ import { useState, type SubmitEvent } from 'react';
 
 import type { AuctionSnapshot } from '@shared/types';
 
-import type { BidOutcome } from '@/features/auctions/useLiveAuction';
+import type { BidOutcome } from '@/features/auctions/types';
 import { t } from '@/i18n';
-import { toPriceInput, formatPrice, parsePrice } from '@/lib/price';
+import { formatPrice, parsePrice, toPriceInput } from '@/lib';
 
 interface Props {
   auction: AuctionSnapshot;
